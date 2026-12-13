@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kinh tế thị trường và các quy luật cơ bản</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400..800;1,400..700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="vendor/lenis.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <!-- Vết mực dấu mộc: rìa lem, mực không đều -->
+    <filter id="ink">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" />
+    </filter>
+  </svg>
+
+  <aside class="rail rail--l" aria-hidden="true">
+    <span class="rail__badge">₫</span>
+    <span class="vtext">Kinh tế thị trường và các quy luật cơ bản</span>
+    <span class="vtext vtext--sm">Nhóm 2&ensp;|&ensp;25KVL1</span>
+  </aside>
+  <aside class="rail rail--r">
+    <button class="rail__btn" id="menuBtn"
+      aria-label="Mở danh sách khung"><span></span><span></span><span></span></button>
+    <span class="vtext" id="chapterName">Mở đầu</span>
+    <div class="rail__nav">
+      <button class="rail__arrow" id="prevBtn" aria-label="Khung trước">&#8593;</button>
+      <span class="rail__progress" id="progress"></span>
+      <span class="rail__count" id="counter">01<br>18</span>
+      <button class="rail__arrow" id="nextBtn" aria-label="Khung sau">&#8595;</button>
+    </div>
+  </aside>
+
+  <main class="deck" id="deck">
+
+    <!-- 01 BÌA: tờ phiếu tách đôi, lộ ra chợ Bến Thành -->
+    <section class="slide s-cover" id="s1" data-chapter="Mở đầu" aria-label="Bìa">
+      <div class="bg cover__bg" style="--img:url(assets/img/ben-thanh.jpg)"></div>
+      <div class="tone tone--dark"></div>
+      <div class="shade"></div>
+      <div class="inner cover__hero">
+        <p class="cover__q">Điều gì quyết định giá của một bó rau ở chợ Bến Thành?</p>
+        <p class="cover__a">Câu trả lời nằm ở các quy luật vận hành của kinh tế thị trường.</p>
+      </div>
+      <div class="note note--l">
+        <div class="note__face"></div>
+      </div>
+      <div class="note note--r">
+        <div class="note__face"></div>
+      </div>
+      <div class="inner cover__front">
+        <div class="note__content">
+          <svg class="rosette rosette--cover" data-rosette="cover" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
+          <p class="cover__meta">Kinh tế chính trị Mác – Lênin&ensp;|&ensp;Lớp 25KVL1, HCMUS</p>
+          <h1 class="cover__title">Kinh tế thị trường<br>và các quy luật cơ bản</h1>
+          <p class="cover__group">Nhóm 2 thuyết trình&ensp;<span class="serial">Ngày&ensp;17.12.2026</span></p>
+        </div>
+        <button class="cover__open" id="openCover"><span class="cover__cta"><span class="cover__pulse"></span>Cuộn hoặc
+            nhấn để bắt đầu</span></button>
+      </div>
+    </section>
+
+    <!-- 02 MỤC LỤC -->
+    <section class="slide light s-toc" id="s2" data-chapter="Mục lục" aria-label="Mục lục">
+      <div class="inner">
+        <p class="kicker rv">Nội dung thuyết trình</p>
+        <h2 class="title title--xl rv">Mục lục</h2>
+        <ol class="toc">
+          <li class="rv"><button data-go="3"><b>01</b><span>Thị trường và cơ chế thị trường</span><i>Khái niệm, phân
+                loại, vai trò, cơ chế</i></button></li>
+          <li class="rv"><button data-go="7"><b>02</b><span>Nền kinh tế thị trường</span><i>Đặc trưng, ưu thế và khuyết
+                tật</i></button></li>
+          <li class="rv"><button data-go="10"><b>03</b><span>Các quy luật kinh tế chủ yếu</span><i>Giá trị, cung – cầu,
+                lưu thông tiền tệ, cạnh tranh</i></button></li>
+          <li class="rv"><button data-go="17"><b>04</b><span>Tổng kết</span><i>Chốt vấn đề </i></button></li>
+        </ol>
+        <svg class="rosette rosette--toc rv zoom" data-rosette="toc" viewBox="-200 -200 400 400"
+          aria-hidden="true"></svg>
+      </div>
+    </section>
+
+    <!-- 03 PHẦN 1 -->
+    <section class="slide dark s-chapter" id="s3" data-chapter="01 Thị trường" aria-label="Phần 1">
+      <div class="bg" data-depth="8" style="--img:url(assets/img/ben-thanh.jpg)"></div>
+      <div class="tone tone--dark"></div>
+      <div class="shade"></div>
+      <div class="inner chapter">
+        <svg class="rosette rosette--ch" data-rosette="ch" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
+        <span class="chapter__num">01</span>
+        <h2 class="chapter__title">Thị trường và<br>cơ chế thị trường <span class="seal">Phần 1</span></h2>
+        <span class="chapter__rule"></span>
+        <p class="chapter__lead">Nơi nhu cầu của người mua gặp khả năng của người bán, và giá cả là tiếng nói chung của
+          cả hai.</p>
+      </div>
+    </section>
+
+    <!-- 04 KHÁI NIỆM THỊ TRƯỜNG -->
+    <section class="slide light" id="s4" data-chapter="01 Thị trường" aria-label="Khái niệm thị trường">
+      <div class="inner">
+        <p class="kicker rv">01&ensp;|&ensp;Khái niệm</p>
+        <h2 class="title rv">Thị trường là gì?</h2>
+        <blockquote class="defn rv s4-defn">
+          <p>“Thị trường là tổng hòa những quan hệ kinh tế, trong đó nhu cầu của các chủ thể được đáp ứng thông qua việc
+            trao đổi, mua bán với sự xác định giá cả và số lượng hàng hóa, dịch vụ tương ứng với trình độ phát triển
+            nhất định của nền sản xuất xã hội.”</p>
+        </blockquote>
+        <div class="levels">
+          <article class="level rv">
+            <h3><span class="seal">Cụ thể</span>Quan sát được</h3>
+            <p>Chợ, cửa hàng, quầy hàng lưu động, phòng giao dịch, siêu thị và nhiều hình thức tổ chức mua bán khác.</p>
+          </article>
+          <article class="level rv">
+            <h3><span class="seal">Trừu tượng</span>Tổng thể các mối quan hệ</h3>
+            <ul class="chips">
+              <li>Cung, cầu, giá cả</li>
+              <li>Hàng – tiền</li>
+              <li>Giá trị, giá trị sử dụng</li>
+              <li>Hợp tác, cạnh tranh</li>
+              <li>Trong nước, ngoài nước</li>
+            </ul>
+          </article>
+        </div>
+        <figure class="snap snap--a rv drop">
+          <div class="clip"><i class="ph" style="--img:url(assets/img/cho-noi.jpg)"></i></div>
+          <figcaption>Chợ nổi Cái Răng, Cần Thơ</figcaption>
+        </figure>
+        <figure class="snap snap--b rv drop">
+          <div class="clip"><i class="ph" style="--img:url(assets/img/ganh-hang.jpg)"></i></div>
+          <figcaption>Hàng rong phố cổ Hà Nội</figcaption>
+        </figure>
+        <p class="aside rv"><b>Góc nhìn học giả</b> “Thị trường là sự biểu hiện thu gọn của quá trình mà thông qua đó các quyết
+          định của các gia đình về tiêu dùng, của các công ty về sản xuất và của người công nhân về việc làm đều được
+          dung hòa bằng sự điều chỉnh giá cả.” <cite>David Begg và cộng sự, Kinh tế học, 1992</cite></p>
+        <p class="src">Bộ GD&amp;ĐT (2021), Giáo trình Kinh tế chính trị Mác – Lênin, Nxb. Chính trị Quốc gia Sự thật,
+          tr. 56–57.</p>
+      </div>
+    </section>
+
+    <!-- 05 PHÂN LOẠI & VAI TRÒ -->
+    <section class="slide light" id="s5" data-chapter="01 Thị trường" aria-label="Phân loại và vai trò">
+      <div class="inner">
+        <p class="kicker rv">02&ensp;|&ensp;Phân loại và vai trò</p>
+        <h2 class="title rv">Nhiều cách chia, ba vai trò</h2>
+        <div class="ledger">
+          <div class="ledger__head rv"><span>Căn cứ phân loại</span><span>Các loại thị trường</span></div>
+          <div class="ledger__row rv"><span>Đối tượng trao đổi, mua bán</span><span>Thị trường hàng hóa, thị trường dịch
+              vụ</span></div>
+          <div class="ledger__row rv"><span>Phạm vi các quan hệ</span><span>Thị trường trong nước, thị trường thế
+              giới</span></div>
+          <div class="ledger__row rv"><span>Vai trò của yếu tố được trao đổi</span><span>Thị trường tư liệu tiêu dùng,
+              thị trường tư liệu sản xuất</span></div>
+          <div class="ledger__row rv"><span>Tính chất và cơ chế vận hành</span><span>Tự do, có điều tiết, cạnh tranh
+              hoàn hảo, cạnh tranh không hoàn hảo (độc quyền)</span></div>
+        </div>
+        <div class="roles">
+          <div class="roles__img rv">
+            <div class="clip"><i class="ph" style="--img:url(assets/img/sieu-thi.jpg)"></i></div>
+          </div>
+          <article class="role rv"><b>Một là</b>
+            <p>Thực hiện giá trị hàng hóa, là điều kiện, môi trường cho sản xuất phát triển; cầu nối sản xuất với tiêu
+              dùng, thông tin và định hướng sản xuất kinh doanh.</p>
+          </article>
+          <article class="role rv"><b>Hai là</b>
+            <p>Kích thích sự sáng tạo của mọi thành viên trong xã hội, tạo cách thức phân bổ nguồn lực hiệu quả.</p>
+          </article>
+          <article class="role rv"><b>Ba là</b>
+            <p>Gắn kết nền kinh tế thành một chỉnh thể, gắn kinh tế quốc gia với kinh tế thế giới.</p>
+          </article>
+        </div>
+        <p class="src">Bộ GD&amp;ĐT (2021), Giáo trình Kinh tế chính trị Mác – Lênin, tr. 57–59.</p>
+      </div>
+    </section>
+
+    <!-- 06 CƠ CHẾ THỊ TRƯỜNG -->
+    <section class="slide light" id="s6" data-chapter="01 Thị trường" aria-label="Cơ chế thị trường">
+      <div class="inner">
+        <figure class="portrait rv zoom">
+          <svg class="rosette rosette--portrait" data-rosette="portrait" viewBox="-200 -200 400 400"
+            aria-hidden="true"></svg>
+          <div class="portrait__oval">
+            <div class="clip"><i class="ph" style="--img:url(assets/img/adam-smith.jpg)"></i></div>
+          </div>
+          <figcaption>Adam Smith (1723–1790)<br><i>“Bàn tay vô hình”</i></figcaption>
+        </figure>
+        <p class="kicker rv s6-k">03&ensp;|&ensp;Cơ chế thị trường</p>
+        <h2 class="title rv s6-t">Bàn tay vô hình</h2>
+        <blockquote class="defn rv s6-defn">
+          <p>“Cơ chế thị trường là hệ thống các quan hệ mang tính tự điều chỉnh tuân theo yêu cầu của các quy luật kinh
+            tế.”</p>
+        </blockquote>
+        <p class="body rv s6-body"><b>Bản chất:</b> phương thức cơ bản để phân phối và sử dụng vốn, tài nguyên, công
+          nghệ, sức lao động, thông tin, trí tuệ… Đây là cơ chế vận hành <em>khách quan</em>, do bản thân nền sản xuất
+          hàng hóa hình thành; A. Smith ví như một “bàn tay vô hình” có khả năng tự điều chỉnh các quan hệ kinh tế.</p>
+        <div class="signal rv">
+          <p class="signal__lead">Tín hiệu của cơ chế thị trường là <b>giá cả thị trường</b>, với ba chức năng:</p>
+          <ol class="signal__list">
+            <li><svg viewBox="0 0 40 40">
+                <path d="M6 30 16 20l6 6 12-14" fill="none" stroke="currentColor" stroke-width="2.4" />
+                <path d="M26 12h8v8" fill="none" stroke="currentColor" stroke-width="2.4" />
+              </svg>Thông tin</li>
+            <li><svg viewBox="0 0 40 40">
+                <circle cx="20" cy="9" r="4" fill="currentColor" />
+                <path d="M20 13v8M20 21 9 31M20 21l11 10M20 21v10" stroke="currentColor" stroke-width="2.2"
+                  fill="none" />
+                <circle cx="9" cy="32" r="3" fill="currentColor" />
+                <circle cx="20" cy="32" r="3" fill="currentColor" />
+                <circle cx="31" cy="32" r="3" fill="currentColor" />
+              </svg>Phân bố nguồn lực kinh tế</li>
+            <li><svg viewBox="0 0 40 40">
+                <circle cx="20" cy="20" r="7" fill="none" stroke="currentColor" stroke-width="2.4" />
+                <path
+                  d="M20 5v5M20 30v5M5 20h5M30 20h5M9.4 9.4l3.5 3.5M27.1 27.1l3.5 3.5M9.4 30.6l3.5-3.5M27.1 12.9l3.5-3.5"
+                  stroke="currentColor" stroke-width="2.4" />
+              </svg>Thúc đẩy tiến bộ kỹ thuật</li>
+          </ol>
+        </div>
+        <p class="src">Bộ GD&amp;ĐT (2021), Giáo trình KTCT Mác – Lênin, tr. 59–60; Hoàng Thị Bích Loan – Vũ Thị Thoa
+          (2015), Hỏi &amp; Đáp KTCT Mác – Lênin, Câu 78.2, tr. 128.</p>
+      </div>
+    </section>
+
+    <!-- 07 PHẦN 2 -->
+    <section class="slide dark s-chapter" id="s7" data-chapter="02 Nền kinh tế thị trường" aria-label="Phần 2">
+      <div class="bg" data-depth="8" style="--img:url(assets/img/skyline.jpg)"></div>
+      <div class="tone tone--dark"></div>
+      <div class="shade"></div>
+      <div class="inner chapter">
+        <svg class="rosette rosette--ch" data-rosette="ch" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
+        <span class="chapter__num">02</span>
+        <h2 class="chapter__title">Nền kinh tế<br>thị trường <span class="seal">Phần 2</span></h2>
+        <span class="chapter__rule"></span>
+        <p class="chapter__lead">Khi mọi quan hệ sản xuất và trao đổi đều đi qua thị trường, kinh tế hàng hóa bước sang
+          giai đoạn phát triển cao.</p>
+      </div>
+    </section>
+
+    <!-- 08 KHÁI NIỆM & 4 ĐẶC TRƯNG -->
+    <section class="slide light" id="s8" data-chapter="02 Nền kinh tế thị trường" aria-label="Khái niệm và đặc trưng">
+      <div class="inner">
+        <p class="kicker rv">04&ensp;|&ensp;Khái niệm và đặc trưng phổ biến</p>
+        <h2 class="title rv">Nền kinh tế vận hành theo cơ chế thị trường</h2>
+        <blockquote class="defn rv s8-defn">
+          <p>“Nền kinh tế thị trường là nền kinh tế hàng hóa phát triển cao, ở đó mọi quan hệ sản xuất và trao đổi đều
+            được thông qua thị trường, chịu sự tác động, điều tiết của các quy luật thị trường.”</p><cite>Kinh tế thị
+            trường là sản phẩm của văn minh nhân loại.</cite>
+        </blockquote>
+        <p class="aside aside--side rv"><b>Góc nhìn học giả</b> “…các cá nhân và các hãng tư nhân đưa ra các quyết định chủ yếu
+          về sản xuất và tiêu dùng.” <cite>P. Samuelson, Kinh tế học, 1997</cite></p>
+        <div class="traits">
+          <article class="trait rv"><b>Thứ nhất</b>
+            <h3>Đa dạng chủ thể</h3>
+            <p>Nhiều chủ thể kinh tế, nhiều hình thức sở hữu; các chủ thể bình đẳng trước pháp luật.</p>
+          </article>
+          <article class="trait rv"><b>Thứ hai</b>
+            <h3>Thị trường phân bổ nguồn lực</h3>
+            <p>Thị trường quyết định phân bổ nguồn lực xã hội qua các thị trường bộ phận: hàng hóa, dịch vụ, sức lao
+              động, tài chính, bất động sản, khoa học – công nghệ…</p>
+          </article>
+          <article class="trait rv"><b>Thứ ba</b>
+            <h3>Giá, cạnh tranh, lợi nhuận, nhà nước</h3>
+            <p>Giá cả hình thành theo nguyên tắc thị trường; cạnh tranh vừa là môi trường vừa là động lực; động lực trực
+              tiếp là lợi nhuận; nhà nước quản lý, khắc phục khuyết tật thị trường, bảo đảm bình đẳng và ổn định.</p>
+          </article>
+          <article class="trait trait--img rv">
+            <div class="clip"><i class="ph" style="--img:url(assets/img/cang.jpg)"></i></div><b>Thứ tư</b>
+            <h3>Nền kinh tế mở</h3>
+            <p>Thị trường trong nước quan hệ mật thiết với thị trường quốc tế.</p>
+          </article>
+        </div>
+        <p class="src">Bộ GD&amp;ĐT (2021), Giáo trình KTCT Mác – Lênin, tr. 60–62. Ảnh: cảng container Hải Phòng.</p>
+      </div>
+    </section>
+
+    <!-- 09 ƯU THẾ & KHUYẾT TẬT -->
+    <section class="slide light" id="s9" data-chapter="02 Nền kinh tế thị trường" aria-label="Ưu thế và khuyết tật">
+      <div class="inner">
+        <p class="kicker kicker--c rv">05&ensp;|&ensp;Hai mặt của một đồng xu</p>
+        <h2 class="title title--c rv">Ưu thế và khuyết tật</h2>
+        <div class="coin">
+          <div class="coin__side coin__side--pro rv">
+            <h3>Ưu thế</h3>
+            <ol>
+              <li><b>Một là</b> luôn tạo động lực cho sự sáng tạo của các chủ thể kinh tế.</li>
+              <li><b>Hai là</b> phát huy tốt nhất tiềm năng của mọi chủ thể, vùng, miền và lợi thế quốc gia.</li>
+              <li><b>Ba là</b> tạo phương thức thỏa mãn tối đa nhu cầu con người, thúc đẩy tiến bộ, văn minh xã hội.
+              </li>
+            </ol>
+          </div>
+          <div class="coin__mid rv zoom"><svg class="rosette rosette--coin" data-rosette="coin"
+              viewBox="-200 -200 400 400" aria-hidden="true"></svg><span>₫</span></div>
+          <div class="coin__side coin__side--con rv">
+            <div class="coin__img">
+              <div class="clip"><i class="ph" style="--img:url(assets/img/ong-khoi.jpg)"></i></div>
+            </div>
+            <h3>Khuyết tật</h3>
+            <ol>
+              <li><b>Một là</b> luôn tiềm ẩn rủi ro khủng hoảng.</li>
+              <li><b>Hai là</b> không tự khắc phục được xu hướng cạn kiệt tài nguyên, suy thoái môi trường tự nhiên và
+                xã hội.</li>
+              <li><b>Ba là</b> không tự khắc phục được hiện tượng phân hóa sâu sắc trong xã hội.</li>
+            </ol>
+          </div>
+        </div>
+        <p class="bar rv">Không tồn tại kinh tế thị trường thuần túy: nhà nước can thiệp để sửa chữa thất bại của thị
+          trường, gọi là <b>kinh tế thị trường có sự điều tiết của nhà nước</b> hay <b>nền kinh tế hỗn hợp</b>.</p>
+        <p class="src">Bộ GD&amp;ĐT (2021), Giáo trình KTCT Mác – Lênin, tr. 62–66.</p>
+      </div>
+    </section>
+
+    <!-- 10 PHẦN 3 -->
+    <section class="slide dark s-chapter" id="s10" data-chapter="03 Các quy luật" aria-label="Phần 3">
+      <div class="bg" data-depth="8" style="--img:url(assets/img/duong-pho.jpg)"></div>
+      <div class="tone tone--dark"></div>
+      <div class="shade"></div>
+      <div class="inner chapter">
+        <svg class="rosette rosette--ch" data-rosette="ch" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
+        <span class="chapter__num">03</span>
+        <h2 class="chapter__title">Một số quy luật kinh tế<br>chủ yếu của thị trường <span class="seal">Phần 3</span>
+        </h2>
+        <span class="chapter__rule"></span>
+        <p class="chapter__lead">Quy luật giá trị, quy luật cung – cầu, quy luật lưu thông tiền tệ và quy luật cạnh
+          tranh.</p>
+      </div>
+    </section>
+
+    <!-- 11 QUY LUẬT GIÁ TRỊ: nội dung & cơ chế -->
+    <section class="slide light" id="s11" data-chapter="03 Quy luật giá trị" aria-label="Quy luật giá trị">
+      <div class="inner">
+        <figure class="marx rv zoom">
+          <div class="portrait__oval portrait__oval--sm">
+            <div class="clip"><i class="ph" style="--img:url(assets/img/marx.jpg)"></i></div>
+          </div>
+          <div class="book">
+            <div class="clip"><i class="ph ph--still" style="--img:url(assets/img/tu-ban.jpg)"></i></div>
+          </div>
+          <figcaption>Karl Marx và “Tư bản”, tập I (1867)</figcaption>
+        </figure>
+        <p class="kicker rv s11-k">06&ensp;|&ensp;Nội dung và cơ chế hoạt động</p>
+        <h2 class="title rv s11-t">Quy luật giá trị</h2>
+        <p class="body rv s11-pos">“Quy luật kinh tế cơ bản của sản xuất hàng hóa. Ở đâu có sản xuất và trao đổi hàng
+          hóa thì ở đó có sự hoạt động của quy luật giá trị.”</p>
+        <blockquote class="defn defn--sm rv s11-req">
+          <p>Yêu cầu: sản xuất và trao đổi hàng hóa phải tiến hành trên cơ sở <b>hao phí lao động xã hội cần thiết</b>.
+          </p>
+        </blockquote>
+        <div class="req2">
+          <div class="rv"><span class="seal">Sản xuất</span>
+            <p>Hạ hao phí lao động cá biệt xuống nhỏ hơn hoặc bằng hao phí lao động xã hội cần thiết.</p>
+          </div>
+          <div class="rv"><span class="seal">Trao đổi</span>
+            <p>Theo nguyên tắc ngang giá, lấy giá trị xã hội làm cơ sở, không dựa trên giá trị cá biệt.</p>
+          </div>
+        </div>
+        <figure class="wave rv">
+          <svg viewBox="0 0 900 250" aria-label="Giá cả lên xuống xoay quanh giá trị">
+            <line class="wave__value" x1="0" y1="125" x2="900" y2="125" />
+            <text class="wave__label" x="6" y="152">Giá trị</text>
+            <path class="wave__price"
+              d="M0 125 C 45 40, 95 40, 140 125 S 235 215, 280 125 S 370 50, 410 125 S 500 190, 545 125 S 625 75, 665 125 S 745 165, 785 125 S 860 100, 900 125" />
+            <circle class="wave__dot" r="7" cx="0" cy="125" />
+            <text class="wave__tag wave__tag--up" x="92" y="30">Cung &lt; cầu: giá &gt; giá trị</text>
+            <text class="wave__tag wave__tag--down" x="190" y="240">Cung &gt; cầu: giá &lt; giá trị</text>
+          </svg>
+          <figcaption>Cơ chế hoạt động: giá cả thị trường lên xuống <b>xoay quanh giá trị</b> dưới tác động của cung –
+            cầu.</figcaption>
+        </figure>
+        <p class="src">Bộ GD&amp;ĐT (2021), Giáo trình KTCT Mác – Lênin, tr. 66–67.</p>
+      </div>
+    </section>
+
+    <!-- 12 QUY LUẬT GIÁ TRỊ: ba tác động -->
+    <section class="slide light" id="s12" data-chapter="03 Quy luật giá trị"
+      aria-label="Ba tác động của quy luật giá trị">
+      <div class="inner">
+        <p class="kicker kicker--c rv">07&ensp;|&ensp;Quy luật giá trị</p>
+        <h2 class="title title--c rv">Ba tác động cơ bản</h2>
+        <div class="effects">
+          <article class="effect rv">
+            <svg class="effect__fig fig-flow" viewBox="0 0 300 110" aria-hidden="true">
+              <rect x="6" y="30" width="80" height="50" rx="4" /><text x="46" y="60">Giá thấp</text>
+              <rect x="214" y="30" width="80" height="50" rx="4" /><text x="254" y="60">Giá cao</text>
+              <path class="flow-line" d="M92 55 H208" />
+              <circle class="flow-dot" r="5" cy="55" cx="100" />
+              <circle class="flow-dot" r="5" cy="55" cx="140" />
+              <circle class="flow-dot" r="5" cy="55" cx="180" />
+            </svg>
+            <b>Thứ nhất</b>
+            <h3>Điều tiết sản xuất và lưu thông</h3>
+            <p><em>Sản xuất:</em> giá cả báo tình hình cung – cầu; tư liệu sản xuất và sức lao động tự phát dịch chuyển
+              vào ngành có giá cao.</p>
+            <p><em>Lưu thông:</em> hàng hóa đi từ nơi giá thấp đến nơi giá cao, từ nơi cung &gt; cầu đến nơi cung &lt;
+              cầu, cân bằng cung cầu giữa các vùng.</p>
+          </article>
+          <article class="effect rv">
+            <svg class="effect__fig fig-gear" viewBox="0 0 300 110" aria-hidden="true">
+              <g class="gear gear--a" transform="translate(120 55)">
+                <circle r="26" />
+                <circle r="8" class="hole" />
+              </g>
+              <g class="gear gear--b" transform="translate(178 55)">
+                <circle r="18" />
+                <circle r="6" class="hole" />
+              </g>
+            </svg>
+            <b>Thứ hai</b>
+            <h3>Kích thích cải tiến kỹ thuật</h3>
+            <p>Để giá trị cá biệt ≤ giá trị xã hội, người sản xuất cải tiến kỹ thuật, áp dụng công nghệ mới, đổi mới
+              quản lý, tiết kiệm. Kết quả: lực lượng sản xuất phát triển, năng suất lao động tăng, chi phí giảm.</p>
+          </article>
+          <article class="effect rv">
+            <svg class="effect__fig fig-split" viewBox="0 0 300 110" aria-hidden="true">
+              <path class="split split--rich" d="M20 60 C 100 60, 160 50, 280 14" />
+              <path class="split split--poor" d="M20 60 C 100 60, 160 70, 280 100" />
+              <text x="272" y="34" class="split__t">giàu</text><text x="272" y="94" class="split__t">nghèo</text>
+            </svg>
+            <b>Thứ ba</b>
+            <h3>Phân hóa giàu – nghèo tự nhiên</h3>
+            <p>Người nhạy bén, có hao phí cá biệt thấp hơn mức xã hội sẽ giàu lên; người có giá trị cá biệt cao hơn giá
+              trị xã hội dễ thua lỗ, phá sản, thậm chí phải đi làm thuê.</p>
+          </article>
+        </div>
+        <p class="src">Bộ GD&amp;ĐT (2021), Giáo trình KTCT Mác – Lênin, tr. 67–69.</p>
+      </div>
+    </section>
+
+    <!-- 13 CUNG – CẦU: cái cân -->
+    <section class="slide light s-scale" id="s13" data-chapter="03 Quy luật cung – cầu"
+      aria-label="Quy luật cung – cầu">
+      <div class="inner">
+        <p class="kicker rv">08&ensp;|&ensp;Quy luật cung – cầu</p>
+        <h2 class="title rv">Cung và cầu phải thống nhất</h2>
+        <p class="body rv s13-def">“Quy luật kinh tế điều tiết quan hệ giữa cung (bên bán) và cầu (bên mua) hàng hóa
+          trên thị trường. Quy luật này đòi hỏi cung – cầu phải có sự thống nhất.”</p>
+        <figure class="scale rv">
+          <svg viewBox="0 0 600 400" aria-label="Cân cung và cầu">
+            <path class="scale__post" d="M300 120 V350 M230 350 H370" />
+            <g class="scale__beam">
+              <line x1="110" y1="120" x2="490" y2="120" />
+              <circle cx="300" cy="120" r="9" />
+              <g class="scale__pan scale__pan--l">
+                <path d="M110 120 L70 230 M110 120 L150 230" />
+                <path class="pan" d="M50 230 H170 Q160 262 110 262 Q60 262 50 230Z" /><text x="110" y="296">Cung</text>
+              </g>
+              <g class="scale__pan scale__pan--r">
+                <path d="M490 120 L450 230 M490 120 L530 230" />
+                <path class="pan" d="M430 230 H550 Q540 262 490 262 Q440 262 430 230Z" /><text x="490"
+                  y="296">Cầu</text>
+              </g>
+            </g>
+            <g class="scale__gauge">
+              <line x1="300" y1="30" x2="300" y2="80" /><text class="scale__price" x="300" y="22">Giá = giá trị</text>
+            </g>
+          </svg>
+        </figure>
+        <ol class="states">
+          <li class="state" data-k="0"><b>Cung &gt; cầu</b><span>Giá cả <em>thấp hơn</em> giá trị</span></li>
+          <li class="state" data-k="1"><b>Cung &lt; cầu</b><span>Giá cả <em>cao hơn</em> giá trị</span></li>
+          <li class="state" data-k="2"><b>Cung = cầu</b><span>Giá cả <em>bằng</em> giá trị</span></li>
+        </ol>
+        <p class="bar bar--left rv">Tác dụng: điều tiết quan hệ sản xuất và lưu thông; biến đổi cơ cấu, quy mô thị
+          trường; dự đoán xu thế giá. Nhà nước vận dụng qua giá cả, lợi nhuận, tín dụng, hợp đồng, thuế, cơ cấu tiêu
+          dùng… để giữ cân đối cung – cầu lành mạnh.</p>
+        <p class="src">Bộ GD&amp;ĐT (2021), Giáo trình KTCT Mác – Lênin, tr. 69–70.</p>
+      </div>
+    </section>
+
+    <!-- 14 LƯU THÔNG TIỀN TỆ -->
+    <section class="slide light" id="s14" data-chapter="03 Lưu thông tiền tệ" aria-label="Quy luật lưu thông tiền tệ">
+      <div class="inner">
+        <p class="kicker rv">09&ensp;|&ensp;Quy luật lưu thông tiền tệ</p>
+        <h2 class="title rv">Bao nhiêu tiền là đủ?</h2>
+        <p class="body rv s14-def">Lưu thông tiền tệ phải căn cứ trên yêu cầu của lưu thông hàng hóa và dịch vụ. Lệch
+          nhau sẽ dẫn tới <b>trì trệ</b> hoặc <b>lạm phát</b>.</p>
+        <div class="formula rv zoom">
+          <span class="formula__m">M</span><span class="formula__eq">=</span>
+          <span class="formula__frac"><span class="formula__num"><i>P</i> · <i>Q</i></span><span
+              class="formula__den"><i>V</i></span></span>
+        </div>
+        <dl class="legend rv">
+          <div>
+            <dt>M</dt>
+            <dd>lượng tiền cần thiết cho lưu thông</dd>
+          </div>
+          <div>
+            <dt>P</dt>
+            <dd>mức giá cả</dd>
+          </div>
+          <div>
+            <dt>Q</dt>
+            <dd>khối lượng hàng hóa, dịch vụ đưa ra lưu thông</dd>
+          </div>
+          <div>
+            <dt>V</dt>
+            <dd>số vòng lưu thông của đồng tiền</dd>
+          </div>
+        </dl>
+        <form class="calc rv" aria-label="Thử công thức M = P·Q/V" onsubmit="return false">
+          <p class="calc__head">Thử ngay</p>
+          <label>P (nghìn đồng)<input type="range" id="cP" min="10" max="100" value="40"><output
+              id="oP">40</output></label>
+          <label>Q (triệu đơn vị)<input type="range" id="cQ" min="10" max="100" value="50"><output
+              id="oQ">50</output></label>
+          <label>V (vòng)<input type="range" id="cV" min="1" max="20" value="8"><output id="oV">8</output></label>
+          <p class="calc__out">M ≈ <output id="oM">250</output> tỷ đồng</p>
+        </form>
+        <div class="formula2 rv">
+          <p>Khi thanh toán không dùng tiền mặt phổ biến:</p>
+          <div class="formula formula--sm">
+            <span class="formula__m">M</span><span class="formula__eq">=</span>
+            <span class="formula__frac"><span class="formula__num"><i>P</i>·<i>Q</i> − (<i>G</i><sub>1</sub> +
+                <i>G</i><sub>2</sub>) + <i>G</i><sub>3</sub></span><span class="formula__den"><i>V</i></span></span>
+          </div>
+          <p class="formula2__key"><i>G</i><sub>1</sub> hàng bán chịu&ensp;<i>G</i><sub>2</sub> khấu trừ cho
+            nhau&ensp;<i>G</i><sub>3</sub> đến kỳ thanh toán</p>
+        </div>
+        <p class="bar rv">Tiền giấy phát hành quá nhiều sẽ mất giá, giá cả tăng, dẫn đến lạm phát. Nhà nước không thể in
+          tiền tùy tiện mà phải tuân theo quy luật lưu thông tiền tệ.</p>
+        <p class="src">Bộ GD&amp;ĐT (2021), Giáo trình KTCT Mác – Lênin, tr. 70–71.</p>
+      </div>
+    </section>
+
+    <!-- 15 CẠNH TRANH: khái niệm & phân loại -->
+    <section class="slide light" id="s15" data-chapter="03 Quy luật cạnh tranh" aria-label="Quy luật cạnh tranh">
+      <div class="inner">
+        <p class="kicker rv">10&ensp;|&ensp;Khái niệm và phân loại</p>
+        <h2 class="title rv">Quy luật cạnh tranh</h2>
+        <div class="defs2">
+          <blockquote class="defn defn--sm rv">
+            <p>Quy luật cạnh tranh điều tiết khách quan mối quan hệ ganh đua kinh tế giữa các chủ thể. Khi tham gia thị
+              trường, bên cạnh hợp tác, các chủ thể <b>luôn phải chấp nhận cạnh tranh</b>.</p>
+          </blockquote>
+          <blockquote class="defn defn--sm rv">
+            <p>“Cạnh tranh là sự ganh đua giữa những chủ thể kinh tế với nhau nhằm có được những ưu thế về sản xuất cũng
+              như tiêu thụ và thông qua đó thu được lợi ích tối đa.”</p>
+          </blockquote>
+        </div>
+        <div class="comp">
+          <article class="comp__card rv">
+            <svg class="comp__fig fig-bars" viewBox="0 0 320 150" aria-hidden="true">
+              <line class="soc" x1="10" y1="62" x2="310" y2="62" /><text class="soc__t" x="310" y="54">giá trị xã
+                hội</text>
+              <rect class="bar-a" x="40" width="44" y="40" height="100" />
+              <rect class="bar-b" x="120" width="44" y="70" height="70" />
+              <rect class="bar-c" x="200" width="44" y="88" height="52" />
+            </svg>
+            <h3>Trong nội bộ ngành</h3>
+            <p>Giữa các chủ thể trong cùng một ngành. Biện pháp: cải tiến kỹ thuật, đổi mới công nghệ, tăng năng suất để
+              hạ giá trị cá biệt. Kết quả: hình thành <b>giá trị thị trường</b> của từng loại hàng hóa.</p>
+          </article>
+          <article class="comp__card rv">
+            <svg class="comp__fig fig-move" viewBox="0 0 320 150" aria-hidden="true">
+              <rect x="14" y="40" width="80" height="80" rx="6" /><text x="54" y="84">Ngành A</text>
+              <rect x="226" y="40" width="80" height="80" rx="6" /><text x="266" y="84">Ngành B</text>
+              <path class="move-arc" d="M98 66 C 140 20, 180 20, 222 66" />
+              <path class="move-arc move-arc--back" d="M222 96 C 180 140, 140 140, 98 96" />
+            </svg>
+            <h3>Giữa các ngành</h3>
+            <p>Các chủ thể ở các ngành khác nhau tìm nơi đầu tư có lợi nhất, tự do di chuyển nguồn lực giữa các ngành.
+              Kết quả: hình thành <b>tỷ suất lợi nhuận bình quân</b>, giá trị chuyển thành giá cả sản xuất.</p>
+          </article>
+          <div class="comp__img rv">
+            <div class="clip"><i class="ph" style="--img:url(assets/img/hose.jpg)"></i></div>
+          </div>
+        </div>
+        <p class="src">Bộ GD&amp;ĐT (2021), Giáo trình KTCT Mác – Lênin, tr. 71–73; ĐH Kinh tế TP.HCM &amp; ĐH Nông Lâm
+          TP.HCM (2020), Tài liệu hướng dẫn ôn tập, tr. 24.</p>
+      </div>
+    </section>
+
+    <!-- 16 CẠNH TRANH: tác động -->
+    <section class="slide light" id="s16" data-chapter="03 Quy luật cạnh tranh" aria-label="Tác động của cạnh tranh">
+      <div class="inner">
+        <p class="kicker kicker--c rv">11&ensp;|&ensp;Quy luật cạnh tranh</p>
+        <h2 class="title title--c rv">Lành mạnh hay không lành mạnh</h2>
+        <div class="impact">
+          <div class="impact__col impact__col--pos">
+            <h3 class="rv">Tác động tích cực</h3>
+            <ol>
+              <li class="rv"><b>1</b>Thúc đẩy sự phát triển lực lượng sản xuất.</li>
+              <li class="rv"><b>2</b>Thúc đẩy sự phát triển nền kinh tế thị trường.</li>
+              <li class="rv"><b>3</b>Cơ chế điều chỉnh linh hoạt việc phân bổ các nguồn lực.</li>
+              <li class="rv"><b>4</b>Thúc đẩy năng lực thỏa mãn nhu cầu của xã hội.</li>
+            </ol>
+          </div>
+          <div class="impact__col impact__col--neg">
+            <h3 class="rv">Khi cạnh tranh không lành mạnh</h3>
+            <ol>
+              <li class="rv"><b>1</b>Gây tổn hại môi trường kinh doanh.</li>
+              <li class="rv"><b>2</b>Gây lãng phí nguồn lực xã hội.</li>
+              <li class="rv"><b>3</b>Làm tổn hại phúc lợi của xã hội.</li>
+            </ol>
+          </div>
+        </div>
+        <p class="aside aside--wide rv"><b>Góc nhìn học giả</b> “Với các nguồn lực và công nghệ cho trước của xã hội, ngay cả
+          những nhà lập kế hoạch thành thạo nhất hoặc một chương trình tái tổ chức thông minh nhất cũng không thể tìm ra
+          được một giải pháp tốt hơn so với thị trường cạnh tranh.” <cite>P. Samuelson, Kinh tế học, t.1, tr. 547</cite>
+        </p>
+        <p class="src">Bộ GD&amp;ĐT (2021), Giáo trình KTCT Mác – Lênin, tr. 73–76.</p>
+      </div>
+    </section>
+
+    <!-- 17 TỔNG KẾT -->
+    <section class="slide light" id="s17" data-chapter="04 Tổng kết" aria-label="Tổng kết">
+      <div class="inner">
+        <p class="kicker rv">12&ensp;|&ensp;Chốt vấn đề chương 2</p>
+        <h2 class="title rv s17-t">Các quy luật tác động lẫn nhau</h2>
+        <figure class="orbit rv zoom" aria-label="Bốn quy luật xoay quanh thị trường">
+          <svg class="rosette rosette--orbit" data-rosette="orbit" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
+          <span class="orbit__core">Thị trường</span>
+          <span class="orbit__law orbit__law--1">Giá trị</span>
+          <span class="orbit__law orbit__law--2">Cung – cầu</span>
+          <span class="orbit__law orbit__law--3">Lưu thông tiền tệ</span>
+          <span class="orbit__law orbit__law--4">Cạnh tranh</span>
+        </figure>
+        <div class="sum">
+          <p class="rv">Trên thị trường, các quy luật kinh tế hoạt động, tác động lẫn nhau và điều tiết toàn bộ quá
+            trình <b>sản xuất, phân phối, trao đổi, tiêu dùng</b>.</p>
+          <p class="rv">Kinh tế thị trường là giai đoạn phát triển cao của kinh tế hàng hóa; mọi quan hệ kinh tế đều
+            thực hiện trên thị trường, dưới hình thức quan hệ hàng hóa – tiền tệ, vận hành theo cơ chế thị trường.</p>
+          <p class="rv">Kinh tế thị trường có nhiều <b>ưu thế</b> nhưng cũng có <b>khuyết tật</b>; những khuyết tật này
+            có thể khắc phục thông qua phát huy vai trò kinh tế của nhà nước.</p>
+        </div>
+        <p class="src">Bộ GD&amp;ĐT (2021), Giáo trình KTCT Mác – Lênin, Chương 2, Tóm tắt chương, tr. 81–82.</p>
+      </div>
+    </section>
+
+    <!-- 18 KẾT -->
+    <section class="slide dark s-end" id="s18" data-chapter="Lời kết" aria-label="Cảm ơn">
+      <div class="bg" data-depth="8" style="--img:url(assets/img/cho-dem.jpg)"></div>
+      <div class="tone tone--dark"></div>
+      <div class="shade"></div>
+      <div class="inner end">
+        <svg class="rosette rosette--end" data-rosette="ch" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
+        <p class="end__pre rv">Nhóm 2&ensp;|&ensp;Kinh tế chính trị Mác – Lênin</p>
+        <h2 class="end__big">Cảm ơn đã lắng nghe</h2>
+        <p class="end__line rv">Mời thầy cô và các bạn đặt câu hỏi.</p>
+        <div class="end__btns rv">
+          <button class="end__refs" id="refsBtn">Tài liệu tham khảo</button>
+          <button class="end__refs" id="creditsBtn">Nguồn ảnh</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <dialog data-lenis-prevent class="menu" id="menu" aria-label="Danh sách khung">
+    <button class="menu__close" data-close aria-label="Đóng">&times;</button>
+    <h2>18 khung trình chiếu</h2>
+    <ol id="menuList"></ol>
+  </dialog>
+
+  <dialog data-lenis-prevent class="menu refs" id="refs" aria-label="Tài liệu tham khảo">
+    <button class="menu__close" data-close aria-label="Đóng">&times;</button>
+    <h2>Tài liệu tham khảo</h2>
+    <ol>
+      <li><b>Bộ Giáo dục và Đào tạo (2021)</b>, <i>Giáo trình Kinh tế chính trị Mác – Lênin (Dành cho bậc đại học hệ
+          không chuyên lý luận chính trị)</i>, Nxb. Chính trị Quốc gia Sự thật, Hà Nội, Chương 2, Mục II, tr. 56–76.
+      </li>
+      <li><b>Khoa Lý luận chính trị Trường ĐH Kinh tế TP.HCM &amp; Bộ môn Lý luận chính trị Trường ĐH Nông Lâm TP.HCM
+          (2020)</b>, <i>Tài liệu hướng dẫn ôn tập môn Kinh tế chính trị Mác – Lênin</i>, TP.HCM, tr. 17–25, 110–113,
+        132–133.</li>
+      <li><b>PGS, TS. Hoàng Thị Bích Loan – TS. Vũ Thị Thoa (2015)</b>, <i>Hỏi &amp; Đáp Kinh tế chính trị Mác –
+          Lênin</i>, Nxb. Lý luận chính trị, Hà Nội, tr. 34–37, 119–120, 127–131.</li>
+    </ol>
+  </dialog>
+
+  <dialog data-lenis-prevent class="menu refs" id="credits" aria-label="Nguồn ảnh">
+    <button class="menu__close" data-close aria-label="Đóng">&times;</button>
+    <h2>Nguồn ảnh (Wikimedia Commons)</h2>
+    <ol class="credits">
+      <li>Chợ Bến Thành: Keith Yahl, <a
+          href="https://commons.wikimedia.org/wiki/File:Ben_Thanh_Market,_Saigon_(16099297403).jpg">CC BY 2.0</a></li>
+      <li>Chợ nổi Cái Răng: Vyacheslav Argenberg, <a
+          href="https://commons.wikimedia.org/wiki/File:Can_Tho,_Vietnam,_Floating_Market,_Sale.jpg">CC BY 4.0</a></li>
+      <li>Hàng rong phố cổ Hà Nội: Jakub Hałun, <a
+          href="https://commons.wikimedia.org/wiki/File:Street_fruit_seller_in_the_Old_Town_district_of_Hanoi,_20240204_1330_5767.jpg">CC
+          BY 4.0</a></li>
+      <li>Siêu thị: Tessa Bury, <a href="https://commons.wikimedia.org/wiki/File:Grocery_Store_Aisle,_vermont.jpg">CC BY
+          4.0</a></li>
+      <li>Adam Smith: Cadell and Davies (1811), <a href="https://commons.wikimedia.org/wiki/File:AdamSmith.jpg">phạm vi
+          công cộng</a></li>
+      <li>TP.HCM về đêm: Xuanphuocle, <a
+          href="https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_City_skyline_at_night_12-10-2024_1.jpg">CC BY-SA
+          4.0</a></li>
+      <li>Cảng container Hải Phòng: Nathan.cima, <a
+          href="https://commons.wikimedia.org/wiki/File:Container_Ship_at_the_Hai_Phong_International_Container_Terminal_01.jpg">CC
+          BY-SA 4.0</a></li>
+      <li>Ống khói nhà máy: Alfred T. Palmer, <a
+          href="https://commons.wikimedia.org/wiki/File:Smoke_stacks1a35072v.jpg">phạm vi công cộng</a></li>
+      <li>Đường phố TP.HCM: Vyacheslav Argenberg, <a
+          href="https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_City,_Vietnam,_Street_traffic.jpg">CC BY 4.0</a>
+      </li>
+      <li>Karl Marx: John Jabez Edwin Mayall, <a href="https://commons.wikimedia.org/wiki/File:Karl_Marx_001.jpg">phạm
+          vi công cộng</a></li>
+      <li>“Das Kapital” 1867: Zentralbibliothek Zürich, <a
+          href="https://commons.wikimedia.org/wiki/File:Zentralbibliothek_Z%C3%BCrich_Das_Kapital_Marx_1867.jpg">phạm vi
+          công cộng</a></li>
+      <li>Sở Giao dịch Chứng khoán TP.HCM: trungydang, <a
+          href="https://commons.wikimedia.org/wiki/File:Toa_nha_So_giao_Dich_Chung_Khoang_tp_Go_Chi_Minh,_Vietnam_-_panoramio.jpg">CC
+          BY 3.0</a></li>
+      <li>Chợ Bến Thành, cửa Tây: Jim 陳, <a
+          href="https://commons.wikimedia.org/wiki/File:Ben_Thanh_Market_(37214722264).jpg">CC BY-SA 2.0</a></li>
+    </ol>
+    <p class="credits__note">Ảnh đã được chuyển sang hai tông màu cho thống nhất với thiết kế.</p>
+  </dialog>
+
+  <div class="rotate" aria-hidden="true">Xoay ngang điện thoại để xem trọn khung hình</div>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
