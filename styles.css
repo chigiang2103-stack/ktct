@@ -69,11 +69,11 @@ blockquote { margin: 0; }
 
 /* Ảnh hai tông: xám → bóng tối thành xanh mực, vùng sáng thành màu giấy */
 .clip { position: absolute; inset: 0; overflow: hidden; isolation: isolate; background: var(--ink); }
-.ph { position: absolute; inset: -14% 0; background-image: var(--img, none); background-size: cover; background-position: center; filter: grayscale(1) contrast(1.08); will-change: transform; }
+.ph { position: absolute; inset: -14% 0; background-image: var(--img, none); background-size: cover; background-position: center; filter: grayscale(1) contrast(1.02) brightness(1.16); will-change: transform; }
 .ph--still { inset: 0; }
 .clip::before, .clip::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; }
 .clip::before { background: var(--ink); mix-blend-mode: screen; }
-.clip::after { background: #EDE3C8; mix-blend-mode: multiply; z-index: 2; }
+.clip::after { background: #F4EDDA; mix-blend-mode: multiply; z-index: 2; }
 
 /* Hoa văn guilloche do JS vẽ */
 .rosette { position: absolute; color: var(--brass); pointer-events: none; overflow: visible; }
@@ -315,7 +315,6 @@ blockquote { margin: 0; }
 .legend dt { flex: none; width: 30px; font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 30px; color: var(--red); }
 .legend dd { font-size: 18.5px; line-height: 1.45; }
 .calc { position: absolute; left: 930px; top: 150px; width: 580px; padding: 26px 32px; background: var(--ink); color: var(--cream); display: grid; gap: 14px; }
-.calc__head { font-family: var(--serif); font-style: italic; font-size: 24px; color: var(--brass-2); }
 .calc label { display: grid; grid-template-columns: 170px 1fr 56px; align-items: center; gap: 14px; font-size: 17.5px; }
 .calc input { accent-color: var(--brass); width: 100%; }
 .calc label output { font-family: var(--serif); font-size: 24px; text-align: right; font-variant-numeric: lining-nums tabular-nums; }
@@ -410,3 +409,191 @@ blockquote { margin: 0; }
 
 [data-depth] { transition: translate 1s cubic-bezier(.2, .7, .2, 1); }
 .coin__img .ph { background-size: 170%; background-position: 48% 42%; }
+
+/* Bổ sung Phần 1–2 (tạm, sẽ gộp vào styles.css) */
+
+/* ---------- Chung: dòng ví dụ "VD:" ---------- */
+.p12-vd { display: block; margin-top: 8px; font-family: var(--serif); font-style: italic; font-size: 18px; line-height: 1.45; color: var(--red); }
+
+/* ---------- 04 Khái niệm thị trường ---------- */
+#s4 .levels { top: 365px; }
+#s4 .chips { gap: 10px; }
+#s4 .chips li { font-size: 18px; padding: 5px 14px; }
+#s4 .aside { top: 590px; }
+#s4 .level p { font-size: 21px; }
+
+/* ---------- 05 Phân loại & vai trò ---------- */
+#s5 .ledger { width: 760px; }
+#s5 .ledger__head, #s5 .ledger__row { grid-template-columns: 230px 1fr; padding: 16px 6px; }
+.p12-s5img { position: absolute; left: 90px; top: 600px; width: 760px; height: 220px; margin: 0; }
+.p12-s5img .clip { bottom: 34px; }
+.p12-s5img figcaption { position: absolute; left: 0; bottom: 0; font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--ink); }
+#s5 .roles { left: 910px; top: 215px; width: 600px; gap: 34px; }
+#s5 .role { grid-template-columns: 80px 1fr; padding-top: 26px; }
+#s5 .role h3 { font-family: var(--serif); font-weight: 600; font-size: 27px; line-height: 1.25; color: var(--ink); margin-bottom: 8px; }
+#s5 .role p { font-size: 20px; line-height: 1.5; }
+#s5 .role .p12-vd { font-size: 18px; margin-top: 6px; }
+
+/* ---------- 08 Khái niệm & sự hình thành ---------- */
+.p12-stages { position: absolute; left: 90px; top: 400px; width: 1420px; display: grid; grid-template-columns: 1fr 70px 1fr 70px 1fr; align-items: start; }
+.p12-stages > li:not(.p12-arrow) { padding: 0 0 18px; background: rgba(255, 255, 255, .42); border-top: 3px solid var(--ink); }
+.p12-stages__img { position: relative; height: 185px; }
+.p12-stages b { display: block; margin: 14px 22px 0; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 19px; color: var(--red); }
+.p12-stages h3 { margin: 2px 22px 4px; font-family: var(--serif); font-weight: 600; font-size: 27px; line-height: 1.2; color: var(--ink); }
+.p12-stages p { margin: 0 22px; font-size: 19px; line-height: 1.5; }
+.p12-arrow { align-self: center; text-align: center; font-family: var(--serif); font-size: 46px; line-height: 1; color: var(--brass); }
+
+/* ---------- 08b Sáu đặc trưng ---------- */
+.p12-traits { position: absolute; left: 90px; top: 210px; width: 1420px; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 26px; height: 612px; }
+.p12-traits .trait { position: relative; padding: 0 22px 14px; overflow: hidden; }
+.p12-traits .trait .clip { position: relative; inset: auto; height: 92px; margin: 0 -22px 14px; }
+.p12-traits .trait b { position: absolute; left: 22px; top: 72px; z-index: 3; padding: 2px 10px 0; background: var(--paper); font-style: normal; font-size: 22px; line-height: 1.3; color: var(--brass); }
+.p12-traits .trait h3 { font-size: 25px; }
+.p12-traits .trait p { font-size: 20px; line-height: 1.5; }
+.p12-traits .trait .p12-vd { font-size: 18px; }
+
+/* ---------- 09 Ưu thế & khuyết tật ---------- */
+#s9 .coin__side li { font-size: 20px; }
+#s9 .coin__side--pro li b { font-family: var(--sans); font-style: normal; font-weight: 600; color: var(--ink); margin-right: 2px; }
+#s9 .coin { align-items: stretch; }
+#s9 .coin__mid { align-self: start; }
+/* Cơ chế: phần Bản chất ngắn hơn, kéo khối tín hiệu lên */
+#s6 .signal { top: 545px; }
+
+/* Bổ sung Phần 3: khung 11a–16 (nạp sau styles.css nên ghi đè cùng độ ưu tiên) */
+
+/* ---------- 11a Vị trí, nội dung, yêu cầu ---------- */
+.p3-pos { position: absolute; left: 90px; top: 198px; width: 1010px; font-size: 20.5px; line-height: 1.55; }
+.p3-content { position: absolute; left: 90px; top: 284px; width: 1010px; }
+.p3-req { position: absolute; left: 90px; top: 400px; width: 1010px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.p3-req__card { padding: 16px 20px 12px; background: rgba(255, 255, 255, .42); border-top: 3px solid var(--ink); }
+.p3-req__head { display: flex; align-items: center; gap: 16px; min-height: 58px; font-size: 19px; line-height: 1.4; }
+.p3-req__head .seal { flex: none; }
+.p3-req__head b { color: var(--red); font-weight: 600; }
+.p3-chart { display: block; width: 100%; height: auto; margin-top: 10px; overflow: visible; }
+.p3-chart text { font-family: var(--sans); font-size: 20px; fill: var(--ink); }
+.p3-chart__base { stroke: var(--ink); stroke-width: 1.5; }
+.p3-chart__bar { fill: var(--ink); }
+.p3-chart__over { fill: var(--red); }
+.p3-chart__gap { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.p3-chart__soc { stroke: var(--brass); stroke-width: 2.5; stroke-dasharray: 9 6; }
+.p3-chart .p3-chart__soc-t { font-family: var(--serif); font-style: italic; font-size: 21px; fill: #8a6828; }
+.p3-chart .p3-chart__in { fill: var(--cream); font-weight: 600; text-anchor: middle; }
+.p3-chart .p3-chart__gain { font-weight: 600; dominant-baseline: middle; }
+.p3-chart .p3-chart__loss { fill: var(--red); font-weight: 600; dominant-baseline: middle; }
+.p3-chart .p3-chart__x { font-size: 18px; text-anchor: middle; fill: rgba(28, 36, 33, .75); }
+.p3-snap { position: absolute; left: 1150px; top: 662px; width: 360px; height: 168px; margin: 0; }
+.p3-snap .clip { inset: 0 0 34px; }
+.p3-snap figcaption { position: absolute; left: 0; right: 0; bottom: 0; font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--ink); }
+
+/* ---------- 11 Cơ chế: sóng giá là nhân vật chính ---------- */
+.p3-mech { position: absolute; left: 90px; top: 196px; width: 1420px; text-align: center; font-family: var(--serif); font-style: italic; font-size: 27px; color: var(--ink); }
+.p3-mech b { color: var(--red); font-weight: 600; }
+#s11 .wave { left: 160px; top: 268px; width: 1280px; }
+.p3-notes { position: absolute; left: 90px; top: 680px; width: 1420px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.p3-notes li { padding-top: 14px; border-top: 2px solid var(--brass); font-size: 19px; line-height: 1.5; }
+.p3-notes b { display: block; margin-bottom: 2px; font-family: var(--serif); font-weight: 600; font-size: 23px; color: var(--ink); }
+
+/* ---------- 12 Ba tác động ---------- */
+#s12 .effect__fig { height: 108px; margin-bottom: 10px; }
+#s12 .effect h3 { font-size: 26px; }
+#s12 .effect p { font-size: 19.5px; line-height: 1.55; }
+#s12 .effect strong { color: var(--ink); font-weight: 600; }
+#s12 .effect .p3-neg { color: var(--red); }
+.p3-vd { display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(23, 51, 44, .35); }
+.p3-vd__img { position: relative; height: 84px; }
+#s12 .p3-vd p { font-size: 18px; font-style: italic; color: var(--red); }
+
+/* ---------- 13 Cung – cầu ---------- */
+.p3-sd { position: absolute; left: 90px; top: 196px; width: 760px; display: grid; gap: 8px; }
+.p3-sd div { display: grid; grid-template-columns: 170px 1fr; gap: 12px; align-items: baseline; }
+.p3-sd dt { font-family: var(--serif); font-weight: 600; font-size: 24px; color: var(--ink); }
+.p3-sd dt i { font-weight: 400; font-size: 17px; color: var(--red); }
+.p3-sd dd { font-size: 19.5px; line-height: 1.45; }
+.p3-sd b { color: var(--ink); font-weight: 600; }
+#s13 .states { top: 330px; gap: 10px; }
+#s13 .state { grid-template-columns: 200px 1fr; padding: 13px 24px; }
+#s13 .state span { font-size: 21px; line-height: 1.35; }
+#s13 .state small { display: block; margin-top: 2px; font-size: 17px; font-style: italic; opacity: .85; }
+.p3-back { position: absolute; left: 90px; top: 640px; width: 1420px; display: grid; grid-template-columns: 330px 1fr 1fr; gap: 6px 30px; align-items: baseline;
+  padding: 18px 30px; background: var(--ink); color: var(--cream); border-top: 2px solid var(--brass); font-size: 20px; line-height: 1.45; }
+.p3-back__h { grid-row: span 2; align-self: center; font-family: var(--serif); font-style: italic; font-size: 24px; line-height: 1.3; color: var(--brass-2); }
+.p3-back b { color: var(--brass-2); font-weight: 600; }
+.p3-back .p3-back__vd { grid-column: 2 / 4; font-size: 18px; font-style: italic; opacity: .9; }
+
+/* ---------- 13b Tác dụng & vận dụng ---------- */
+.p3-uses { position: absolute; left: 90px; top: 208px; width: 730px; }
+.p3-uses h3, .p3-apply__card h3 { font-family: var(--serif); font-weight: 500; font-size: 27px; color: var(--ink); }
+.p3-uses h3 { padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+.p3-uses li { display: flex; align-items: center; gap: 18px; padding: 13px 0; border-bottom: 1px dashed rgba(23, 51, 44, .3); font-size: 21.5px; line-height: 1.4; }
+.p3-uses li b { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--ink); display: grid; place-items: center; font-family: var(--serif); font-size: 20px; color: var(--ink); }
+.p3-peak { position: absolute; left: 880px; top: 208px; width: 630px; height: 340px; margin: 0; }
+.p3-peak .clip { inset: 0 0 36px; }
+.p3-peak figcaption { position: absolute; left: 0; right: 0; bottom: 0; font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--ink); }
+.p3-apply { position: absolute; left: 90px; top: 598px; width: 1420px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.p3-apply__card { padding: 20px 26px 24px; background: rgba(255, 255, 255, .42); border-top: 3px solid var(--ink); }
+.p3-apply__card h3 { display: flex; align-items: center; gap: 18px; margin-bottom: 16px; font-size: 25px; }
+.p3-apply .chips { gap: 10px; }
+.p3-apply .chips li { padding: 6px 15px; font-size: 18px; background: var(--paper); }
+
+/* ---------- 14 Lưu thông tiền tệ ---------- */
+#s14 .s14-def { top: 192px; font-size: 20px; line-height: 1.6; }
+#s14 .s14-def .p3-lbl { color: var(--ink); }
+#s14 .formula:not(.formula--sm) { top: 300px; font-size: 82px; }
+.p3-prop { position: absolute; left: 90px; top: 498px; width: 780px; text-align: center; font-size: 19px; }
+.p3-prop b { color: var(--red); font-weight: 600; }
+.p3-prop i { font-family: var(--serif); font-style: normal; font-weight: 600; }
+#s14 .legend { top: 548px; gap: 10px 30px; }
+#s14 .formula2 { top: 478px; padding: 14px 26px 16px; }
+#s14 .formula--sm { margin: 8px 0 10px; }
+#s14 .formula2__key { display: flex; gap: 26px; font-size: 17px; color: rgba(28, 36, 33, .8); }
+#s14 .formula2__key i { font-family: var(--serif); font-style: normal; font-weight: 600; color: var(--red); }
+.p3-infl { position: absolute; left: 90px; top: 702px; width: 1420px; height: 120px; display: grid; grid-template-columns: 240px 1fr; gap: 28px; align-items: center;
+  padding-right: 30px; background: var(--ink); color: var(--cream); border-top: 2px solid var(--brass); }
+.p3-infl__img { position: relative; height: 100%; }
+.p3-infl p { font-size: 20px; line-height: 1.5; }
+.p3-infl b { color: var(--brass-2); font-weight: 600; }
+.p3-infl__vd { font-style: italic; color: #E6B8A8; }
+
+/* ---------- 15 Cạnh tranh ---------- */
+.p3-cdef { position: absolute; left: 90px; top: 198px; width: 1420px; }
+.p3-cause { position: absolute; left: 90px; top: 290px; width: 1420px; display: flex; align-items: center; gap: 20px; }
+.p3-cause__lbl { font-family: var(--serif); font-style: italic; font-size: 23px; color: var(--red); }
+.p3-cause .chips { align-items: center; gap: 12px; }
+.p3-cause .chips li { padding: 6px 16px; font-size: 18.5px; background: rgba(255, 255, 255, .5); }
+.p3-cause .chips .p3-plus { padding: 0; border: 0; background: none; font-family: var(--serif); font-size: 26px; color: var(--brass); }
+#s15 .comp { top: 352px; grid-template-columns: 1fr 1fr; gap: 28px; }
+.p3-cardtop { display: grid; grid-template-columns: 1fr 270px; gap: 22px; height: 150px; margin-bottom: 14px; }
+#s15 .comp__fig { height: 150px; margin: 0; }
+.p3-cardimg { position: relative; }
+#s15 .comp__card h3 { font-size: 26px; }
+#s15 .comp__card p { font-size: 19.5px; }
+#s15 .comp__card .p3-eg { margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(23, 51, 44, .35); font-size: 18px; font-style: italic; color: var(--red); }
+
+/* ---------- 16 Tác động hai mặt ---------- */
+#s16 .impact { top: 200px; gap: 48px; }
+#s16 .impact__col h3 { font-size: 30px; padding-bottom: 8px; }
+#s16 .impact__col li { align-items: flex-start; padding: 11px 0; font-size: 21px; line-height: 1.4; }
+#s16 .impact__col li b { width: 36px; height: 36px; font-size: 18px; }
+#s16 .impact__col li strong { font-weight: 600; color: var(--ink); }
+#s16 .impact__col--neg li strong { color: var(--red); }
+#s16 .impact__col small { font-size: 17.5px; color: rgba(28, 36, 33, .72); }
+#s16 .impact__col--neg small { display: block; margin-top: 2px; font-style: italic; }
+.p3-fix { display: flex; align-items: center; gap: 16px; margin-top: 16px; font-size: 20px; font-weight: 600; color: var(--ink); }
+#s16 .aside--wide { top: 664px; left: 190px; width: 1220px; font-size: 18px; padding: 16px 30px; }
+
+/* Cân lại khoảng trống dọc sau lần chụp đầu */
+#s12 .effects { top: 222px; align-items: stretch; }
+#s12 .effect__fig { height: 124px; margin-bottom: 14px; }
+#s12 .effect h3 { font-size: 27px; margin-bottom: 12px; }
+#s12 .effect p { font-size: 20.5px; }
+#s12 .effect p + p { margin-top: 12px; }
+.p3-vd { margin-top: 18px; padding-top: 16px; }
+.p3-vd__img { height: 96px; }
+#s15 .comp { top: 356px; }
+.p3-cardtop { height: 186px; }
+#s15 .comp__fig { height: 186px; }
+#s15 .comp__card p { font-size: 20.5px; }
+#s16 .impact__col li { padding: 15px 0; }
+#s16 .aside--wide { top: 636px; font-size: 19px; }
+#s16 .aside--wide { left: 130px; width: 1340px; }
