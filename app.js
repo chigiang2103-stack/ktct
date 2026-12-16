@@ -146,10 +146,36 @@ if (reduce) {
   const titleWords = split($('.cover__title'));
   gsap.timeline({ delay: .2 })
     .from('.rosette--cover', { scale: .55, autoAlpha: 0, duration: 1.8, ease: 'power3.out' })
+    .from('.cover__logo', { scale: .5, rotation: -120, autoAlpha: 0, duration: 1.3, ease: 'back.out(1.6)' }, .1)
     .from('.cover__meta', { autoAlpha: 0, y: 20, duration: .8, ease: 'power3.out' }, .3)
     .add(seq(titleWords, { yPercent: 115, duration: 1, ease: 'power4.out' }, .06), .45)
     .from('.cover__group', { autoAlpha: 0, y: 20, duration: .8, ease: 'power3.out' }, 1)
     .from('.cover__cta', { autoAlpha: 0, y: 12, duration: .8 }, 1.3);
+
+  // Cán cân: vẽ nét, rồi hàng hóa (cung) và tiền (cầu) lần lượt rơi vào hai đĩa, cân nghiêng rồi về thăng bằng
+  const cs = $('.cscale'), cBeam = $('.cscale__beam', cs), cPanL = $('.cscale__pan--l', cs), cPanR = $('.cscale__pan--r', cs);
+  const tilt = { a: 0 };
+  const setTilt = () => {
+    cBeam.setAttribute('transform', `rotate(${tilt.a} 240 50)`);
+    cPanL.setAttribute('transform', `rotate(${-tilt.a} 70 50)`);
+    cPanR.setAttribute('transform', `rotate(${-tilt.a} 410 50)`);
+  };
+  const strokes = $$('.cs-d', cs);
+  strokes.forEach(p => { const l = p.getTotalLength(); gsap.set(p, { strokeDasharray: l, strokeDashoffset: l }); });
+  const boxes = $$('.cscale__box', cs), coins = $$('.cscale__coin', cs);
+  // góc dương = quay thuận chiều kim đồng hồ = đĩa trái nhấc lên; bên nào nặng thì bên đó hạ
+  const drop = (el, a) => gsap.timeline()
+    .fromTo(el, { y: -120, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .5, ease: 'power2.in' })
+    .to(tilt, { a, duration: 1.1, ease: 'elastic.out(1, .4)', onUpdate: setTilt });
+  const cLoop = gsap.timeline({ paused: true, repeat: -1, repeatDelay: .3 });
+  boxes.forEach((b, k) => cLoop.add(drop(b, -5 * (k + 1)), k * .8));
+  coins.forEach((c, k) => cLoop.add(drop(c, -5 * (boxes.length - k - 1)), boxes.length * .8 + .5 + k * .8));
+  cLoop.to('.cscale__pivot', { attr: { r: 12 }, duration: .25, yoyo: true, repeat: 3, ease: 'sine.inOut' }, '+=.2')
+    .to([...boxes, ...coins], { autoAlpha: 0, duration: .5 }, '+=1.4');
+  gsap.timeline({ delay: 1.2 })
+    .to(strokes, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut', stagger: .1 })
+    .from(['.cscale__dish', '.cscale__pivot', '.cscale g > text'], { autoAlpha: 0, duration: .5 }, '-=.5')
+    .add(() => cLoop.play());
 
   const qWords = split($('.cover__q'));
   gsap.timeline({ scrollTrigger: { start: at(c, 0), end: at(c, c.hold), scrub: true }, defaults: { ease: 'none' } })
@@ -244,6 +270,14 @@ function reveal(s) {
   const seals = $$('.seal', s);
   if (seals.length) tl.add(seq(seals, { scale: 2.3, autoAlpha: 0, rotation: -22, duration: .5, ease: 'back.out(2.4)' }, .1), '-=.6');
 
+  if (s.id === 's1b') {
+    // Thanh năng lượng nạp đầy, số % chạy theo
+    $$('.meter', s).forEach((m, k) => {
+      const t = .5 + k * .04, o = { v: 0 }, pct = $('.pct', m);
+      tl.fromTo($('.energy i', m), { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: 'power2.inOut' }, t)
+        .to(o, { v: 100, duration: 1.4, ease: 'power2.inOut', onUpdate: () => (pct.textContent = Math.round(o.v) + '%') }, t);
+    });
+  }
   if (s.id === 's9') tl.from('.coin__mid', { rotationY: 180, transformPerspective: 900, duration: 1.8, ease: 'power3.out' }, .3);
   if (s.id === 's14') { const o = { v: 0 }, M = $('#oM'); tl.to(o, { v: 1, duration: 1.4, onUpdate: () => (M.value = Math.round(o.v * $('#cP').value * $('#cQ').value / $('#cV').value).toLocaleString('vi-VN')) }, .6); }
   if (s.id === 's17') tl.add(seq($$('.orbit__law'), { scale: .4, autoAlpha: 0, duration: .6, ease: 'back.out(2)' }, .12), .8);
